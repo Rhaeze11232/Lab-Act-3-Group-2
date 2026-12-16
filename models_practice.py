@@ -43,3 +43,16 @@ valid = Order("Dan", "Ruler", 5, 10.0)
 invalid = Order("Eli", "Marker", 15, 30.0)
 print("Valid order allowed?", valid.can_order())
 print("Invalid order allowed?", invalid.can_order())
+
+# Challenge: Inheritance
+class RushOrder(Order):
+    RUSH_FEE = 50
+
+    def total(self):
+        return super().total() + self.RUSH_FEE
+
+
+rush = RushOrder("Fe", "Binder", 2, 100.0)
+print(rush)
+print(f"Regular total: ₱{Order.total(rush):.2f}")
+print(f"Rush total: ₱{rush.total():.2f}")
