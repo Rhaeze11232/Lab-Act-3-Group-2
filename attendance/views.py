@@ -8,3 +8,9 @@ def about(request):
 
 def detail(request, item_id):
     return HttpResponse(f"<h1>Item number {item_id}</h1>")
+
+def detail(request, item_id):
+    return HttpResponse(f"Attendance record number {item_id}")
+
+def about(request):
+    return HttpResponse("About our attendance system: it records who is present in class.")
